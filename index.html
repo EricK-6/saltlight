@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1018" />
+    <meta name="description" content="Keep the lighthouse burning through the storm. Guide ships past the rocks and burn back the Gloam until dawn." />
+    <title>Saltlight</title>
+    <meta name="claude:search" content="Saltlight is a 3D browser game about keeping a lighthouse through a storm at sea. You turn the lamp to guide ships past the reefs into harbour and burn away shadow creatures until dawn, then spend salt on upgrades for the next night. It is a rain-swept night ocean with a striped tower, a warm sweeping beam and a sunrise at the end of each night. A wave-survival, tower-defence style game." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1018'/%3E%3Cpath d='M16 9.5 32 3.5v12z' fill='%23f2c46d' opacity='.5'/%3E%3Cellipse cx='16' cy='27.5' rx='9.5' ry='2.2' fill='%232a3036'/%3E%3Cpath d='M13 12h6l1.5 15h-9z' fill='%23e8e2d3'/%3E%3Cpath d='M12.4 18h7.2l.3 3h-7.8z' fill='%23e5533d'/%3E%3Crect x='13.5' y='7.5' width='5' height='4.5' rx='.8' fill='%23f2c46d'/%3E%3Cpath d='M12.5 7.6 16 4.4l3.5 3.2z' fill='%239a2c24'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Saltlight: the lighthouse and the storm sea"></canvas>
+
+    <div id="ui">
+      <div id="hud" hidden>
+        <div class="hud-night">
+          <p class="night-label">Night <b id="night-no">1</b></p>
+          <div class="dawn-track" aria-hidden="true"><i id="dawn-fill"></i><span class="sun" id="dawn-sun"></span></div>
+          <p class="hud-note" id="dawn-time">Dawn in 1:10</p>
+          <div class="boss" id="boss" hidden>
+            <p class="boss-name">The Maw</p>
+            <div class="boss-track"><i id="boss-fill"></i></div>
+            <p class="hud-note">Burn the lure.</p>
+          </div>
+        </div>
+
+        <div class="hud-flame" id="hud-flame">
+          <p class="hud-note">Flame</p>
+          <div class="flame-track"><i id="flame-fill"></i></div>
+          <b id="flame-no">100</b>
+        </div>
+
+        <div class="hud-tally">
+          <p title="Ships brought home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-3 4H6zM12 3v11M12 4c3 2 5 5 5 9h-5M12 5c-2.5 2-4 4.5-4 8h4" /></svg>
+            <b id="ships-no">0</b><span class="sr">ships home</span>
+          </p>
+          <p title="Salt, spent on the tower at dawn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7zM5 7l7 4 7-4M12 11v10" /></svg>
+            <b id="salt-no">0</b><span class="sr">salt</span>
+          </p>
+          <p class="hud-note"><b id="score-no">0</b> points</p>
+        </div>
+
+        <div class="hud-tools">
+          <div class="tool" id="tool-flare">
+            <div class="pips" id="flare-pips"></div>
+            <p>Flare <kbd>Space</kbd> or right-click</p>
+          </div>
+          <div class="tool" id="tool-horn" hidden>
+            <svg class="cooldown" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" /><circle id="horn-ring" cx="18" cy="18" r="15" /></svg>
+            <p>Foghorn <kbd>F</kbd></p>
+          </div>
+          <div class="tool">
+            <p>Focus: hold click</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="markers" aria-hidden="true"></div>
+
+      <svg id="reticle" viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="ring" cx="32" cy="32" r="13" />
+        <circle class="heat" id="heat-arc" cx="32" cy="32" r="20" />
+        <circle class="dot" cx="32" cy="32" r="1.6" />
+      </svg>
+
+      <p id="toast" role="status" aria-live="polite"></p>
+
+      <section class="screen screen-title" id="title-screen" aria-labelledby="title-heading">
+        <div class="title-block">
+          <h1 id="title-heading">Saltlight</h1>
+          <p class="premise">A storm, a lighthouse, and ships that can't see the rocks. Keep the lamp burning until dawn.</p>
+          <div class="actions">
+            <button class="primary" id="btn-start">Light the lamp</button>
+            <button class="quiet" id="btn-howto">How to play</button>
+            <button class="quiet" id="btn-settings">Settings</button>
+          </div>
+          <p class="best" id="best"></p>
+        </div>
+      </section>
+
+      <section class="screen screen-panel" id="howto-screen" hidden aria-labelledby="howto-heading">
+        <div class="panel">
+          <h2 id="howto-heading">How to keep the light</h2>
+          <dl class="controls">
+            <dt>Move the mouse</dt>
+            <dd>The beam follows. Its brass gears are heavy, so lead your targets.</dd>
+            <dt>Light the ships</dt>
+            <dd>A ship in the dark loses its bearing, dims its lantern and drifts onto the rocks. Keep it lit and it steers for the harbour.</dd>
+            <dt>Burn the Gloam</dt>
+            <dd>Shadows rise from the sea. Hold the light on them until they burn. Wisps hunt ships, flickers dodge the beam, brutes wade for the tower.</dd>
+            <dt>Hold click to focus</dt>
+            <dd>A narrow beam that burns twice as hot. It overheats if you hold it too long.</dd>
+            <dt>Space or right-click</dt>
+            <dd>Fire a flare where you aim. It burns everything nearby and lights the water for ships.</dd>
+            <dt>Dawn</dt>
+            <dd>Survive the night to reach dawn. Spend salt from saved ships on the tower, then light the lamp again.</dd>
+          </dl>
+          <p class="hint">Esc pauses. M mutes.</p>
+          <button class="primary" data-back>Back</button>
+        </div>
+      </section>
+
+      <section class="screen screen-panel" id="settings-screen" hidden aria-labelledby="settings-heading">
+        <div class="panel">
+          <h2 id="settings-heading">Settings</h2>
+          <form class="settings" id="settings-form">
+            <label>Volume <input type="range" id="set-volume" min="0" max="1" step="0.05" /></label>
+            <label>Graphics
+              <select id="set-quality">
+                <option value="high">High</option>
+                <option value="low">Low (faster)</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" id="set-shake" /> Screen shake</label>
+            <label class="check"><input type="checkbox" id="set-flash" /> Softer lightning flashes</label>
+          </form>
+          <button class="primary" data-back>Done</button>
+        </div>
+      </section>
+
+      <section class="screen screen-panel" id="pause-screen" hidden aria-labelledby="pause-heading">
+        <div class="panel narrow">
+          <h2 id="pause-heading">Paused</h2>
+          <div class="actions">
+            <button class="primary" id="btn-resume">Resume</button>
+            <button class="quiet" id="btn-pause-settings">Settings</button>
+            <button class="quiet" id="btn-quit">End this run</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-log" id="dawn-screen" hidden aria-labelledby="dawn-heading">
+        <div class="log">
+          <article class="log-page">
+            <h2 id="dawn-heading">Dawn, after night 1</h2>
+            <p class="entry" id="dawn-entry"></p>
+            <dl class="figures" id="dawn-figures"></dl>
+          </article>
+          <article class="log-page ledger-page">
+            <h3>Spend salt <span class="salt-left" id="shop-salt">0</span></h3>
+            <ul class="ledger" id="shop"></ul>
+            <button class="primary" id="btn-next">Light the lamp</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="screen screen-panel" id="over-screen" hidden aria-labelledby="over-heading">
+        <div class="panel narrow over">
+          <h2 id="over-heading">The light went out.</h2>
+          <p class="entry" id="over-entry"></p>
+          <p class="best" id="over-best"></p>
+          <div class="actions">
+            <button class="primary" id="btn-again">Try again</button>
+            <button class="quiet" id="btn-menu">Main menu</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="touch" hidden>
+        <button id="t-pause" class="t-small" aria-label="Pause">II</button>
+        <button id="t-horn" hidden>Horn</button>
+        <button id="t-flare">Flare</button>
+        <button id="t-focus">Focus</button>
+      </div>
+
+      <div id="fatal" role="alert" hidden></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
