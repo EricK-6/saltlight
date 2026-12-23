@@ -2,7 +2,7 @@
   "name": "saltlight",
   "private": true,
   "version": "1.0.0",
-  "description": "Saltlight — keep the lighthouse burning through the storm. A 3D web game.",
+  "description": "Saltlight \u2014 keep the lighthouse burning through the storm. A 3D web game.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -16,5 +16,6 @@
   "devDependencies": {
     "vite": "8.4.5",
     "vite-plugin-singlefile": "2.3.4"
-  }
+  },
+  "license": "MIT"
 }

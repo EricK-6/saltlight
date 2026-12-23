@@ -4,6 +4,8 @@ A 3D browser game. You keep a lighthouse on a storm-wrecked rock. Steer the beam
 
 **Play it in your browser: https://erick-6.github.io/saltlight/**
 
+![Saltlight: a lighthouse in a night storm, its beam sweeping the sea](public/og.jpg)
+
 Everything is generated in code: the sea, sky, lightning, tower, creatures and the whole soundtrack. There are no asset files.
 
 ## Play
@@ -41,3 +43,7 @@ It needs a browser with WebGL 2 (current Chrome, Edge, Firefox or Safari).
 - `src/game.js`: the state machine for nights, dawns, spawning, scoring and the shop.
 - `src/audio.js`: the procedural WebAudio soundtrack and sound effects.
 - `src/main.js`: boot, render loop, settings and adaptive resolution.
+
+## License
+
+[MIT](LICENSE)
