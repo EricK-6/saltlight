@@ -6,5 +6,5 @@ export default defineConfig({
   base: './',
   plugins: [viteSingleFile()],
   build: { target: 'es2022', chunkSizeWarningLimit: 2000 },
-  server: { port: 5173, open: false },
+  server: { port: 5173, open: false, watch: { ignored: ['**/unity/**'] } }, // Unity's Library folder is huge
 });

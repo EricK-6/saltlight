@@ -1,0 +1,6 @@
+{
+  "name": "Saltlight.Editor",
+  "rootNamespace": "Saltlight.Editor",
+  "references": ["Saltlight.Game", "Saltlight.Logic", "Unity.InputSystem", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Universal.Editor"],
+  "includePlatforms": ["Editor"]
+}

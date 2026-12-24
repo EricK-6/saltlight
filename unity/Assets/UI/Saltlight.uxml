@@ -1,0 +1,140 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:s="Saltlight">
+    <Style src="Saltlight.uss" />
+    <ui:VisualElement name="app" picking-mode="Ignore">
+        <ui:VisualElement name="hud" picking-mode="Ignore" style="display: none;">
+            <ui:VisualElement class="hud-night" picking-mode="Ignore">
+                <ui:VisualElement class="row">
+                    <ui:Label text="Night" class="lead italic" />
+                    <ui:Label name="night-no" text="1" class="lead strong" />
+                </ui:VisualElement>
+                <ui:VisualElement class="dawn-track">
+                    <ui:VisualElement name="dawn-fill" />
+                    <ui:VisualElement name="dawn-sun" />
+                </ui:VisualElement>
+                <ui:Label name="dawn-time" text="Dawn in 1:10" class="note" />
+                <ui:VisualElement name="boss">
+                    <ui:Label text="The Maw" class="boss-name" />
+                    <ui:VisualElement class="boss-track"><ui:VisualElement name="boss-fill" /></ui:VisualElement>
+                    <ui:Label text="Burn the lure." class="note" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="hud-flame" picking-mode="Ignore">
+                <ui:Label text="Flame" class="note" />
+                <ui:VisualElement class="row">
+                    <ui:VisualElement class="flame-track"><ui:VisualElement name="flame-fill" /></ui:VisualElement>
+                    <ui:Label name="flame-no" text="100" class="lead strong" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-tally" picking-mode="Ignore">
+                <ui:VisualElement class="tally" tooltip="Ships brought home"><s:Icon kind="Ship" class="icon" /><ui:Label name="ships-no" text="0" class="lead strong" /></ui:VisualElement>
+                <ui:VisualElement class="tally" tooltip="Salt, spent on the tower at dawn"><s:Icon kind="Salt" class="icon" /><ui:Label name="salt-no" text="0" class="lead strong" /></ui:VisualElement>
+                <ui:VisualElement class="tally"><ui:Label name="score-no" text="0" class="note strong" /><ui:Label text="points" class="note" /></ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-tools" picking-mode="Ignore">
+                <ui:VisualElement class="tool">
+                    <ui:VisualElement name="flare-pips" />
+                    <ui:VisualElement class="row hint-keys"><ui:Label text="Flare" class="small" /><ui:Label text="Space" class="kbd" /><ui:Label text="or right-click" class="small" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="tool-horn" class="tool">
+                    <s:Ring name="horn-ring" radius="11" thickness="2.2" track="#E8E2D306" />
+                    <ui:VisualElement class="row hint-keys"><ui:Label text="Foghorn" class="small" /><ui:Label text="F" class="kbd" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="tool hint-keys"><ui:Label text="Focus: hold click" class="small" /></ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="markers" class="fill" picking-mode="Ignore" />
+        <ui:VisualElement name="reticle" picking-mode="Ignore">
+            <s:Ring name="aim-ring" radius="13" thickness="1.2" class="reticle-part" />
+            <s:Ring name="heat-arc" radius="20" thickness="2.5" class="reticle-part" />
+            <ui:VisualElement class="reticle-dot" />
+        </ui:VisualElement>
+        <ui:VisualElement class="toast-row" picking-mode="Ignore"><ui:Label name="toast" picking-mode="Ignore" /></ui:VisualElement>
+
+        <ui:VisualElement name="title-screen" class="screen">
+            <s:Fade class="fill title-shade" start="0.94" middle="0.47" middle-at="0.42" end-at="0.62" />
+            <ui:VisualElement class="title-block">
+                <ui:Label text="Saltlight" class="title" />
+                <ui:Label text="A storm, a lighthouse, and ships that can't see the rocks. Keep the lamp burning until dawn." class="premise" />
+                <ui:VisualElement class="actions">
+                    <ui:Button name="btn-start" text="Light the lamp" class="primary" />
+                    <ui:Button name="btn-howto" text="How to play" class="quiet" />
+                    <ui:Button name="btn-settings" text="Settings" class="quiet" />
+                </ui:VisualElement>
+                <ui:Label name="best" class="best" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="howto-screen" class="screen screen-panel">
+            <ui:ScrollView class="panel">
+                <ui:Label text="How to keep the light" class="h2" />
+                <ui:VisualElement class="control"><ui:Label text="Move the mouse" class="control-name" /><ui:Label text="The beam follows. Its brass gears are heavy, so lead your targets." class="control-text" /></ui:VisualElement>
+                <ui:VisualElement class="control"><ui:Label text="Light the ships" class="control-name" /><ui:Label text="A ship in the dark loses its bearing, dims its lantern and drifts onto the rocks. Keep it lit and it steers for the harbour." class="control-text" /></ui:VisualElement>
+                <ui:VisualElement class="control"><ui:Label text="Burn the Gloam" class="control-name" /><ui:Label text="Shadows rise from the sea. Hold the light on them until they burn. Wisps hunt ships, flickers dodge the beam, brutes wade for the tower." class="control-text" /></ui:VisualElement>
+                <ui:VisualElement class="control"><ui:Label text="Hold click to focus" class="control-name" /><ui:Label text="A narrow beam that burns twice as hot. It overheats if you hold it too long." class="control-text" /></ui:VisualElement>
+                <ui:VisualElement class="control"><ui:Label text="Space or right-click" class="control-name" /><ui:Label text="Fire a flare where you aim. It burns everything nearby and lights the water for ships." class="control-text" /></ui:VisualElement>
+                <ui:VisualElement class="control"><ui:Label text="Dawn" class="control-name" /><ui:Label text="Survive the night to reach dawn. Spend salt from saved ships on the tower, then light the lamp again." class="control-text" /></ui:VisualElement>
+                <ui:Label text="Esc pauses. M mutes." class="best" />
+                <ui:Button text="Back" class="primary back" />
+            </ui:ScrollView>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="settings-screen" class="screen screen-panel">
+            <ui:VisualElement class="panel">
+                <ui:Label text="Settings" class="h2" />
+                <ui:Slider name="set-volume" label="Volume" low-value="0" high-value="1" />
+                <ui:DropdownField name="set-quality" label="Graphics" />
+                <ui:Toggle name="set-shake" text="Screen shake" />
+                <ui:Toggle name="set-flash" text="Softer lightning flashes" />
+                <ui:Button text="Done" class="primary back" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pause-screen" class="screen screen-panel">
+            <ui:VisualElement class="panel narrow-panel">
+                <ui:Label text="Paused" class="h2" />
+                <ui:VisualElement class="actions">
+                    <ui:Button name="btn-resume" text="Resume" class="primary" />
+                    <ui:Button name="btn-pause-settings" text="Settings" class="quiet" />
+                    <ui:Button name="btn-quit" text="End this run" class="quiet" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="dawn-screen" class="screen screen-log">
+            <ui:VisualElement class="log">
+                <ui:VisualElement class="log-page">
+                    <ui:Label name="dawn-heading" class="h2" />
+                    <ui:Label name="dawn-entry" class="entry" />
+                    <ui:VisualElement name="dawn-figures" />
+                </ui:VisualElement>
+                <ui:VisualElement class="log-page ledger-page">
+                    <ui:VisualElement class="row salt-row"><ui:Label text="Spend salt" class="lead" /><ui:VisualElement class="row"><ui:Label name="shop-salt" text="0" class="lead" /><ui:Label text="salt" class="lead italic dim" /></ui:VisualElement></ui:VisualElement>
+                    <ui:ScrollView name="shop" horizontal-scroller-visibility="Hidden" />
+                    <ui:Button name="btn-next" text="Light the lamp" class="primary" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="over-screen" class="screen screen-panel">
+            <ui:VisualElement class="panel narrow-panel">
+                <ui:Label name="over-heading" text="The light went out." class="h2" />
+                <ui:Label name="over-entry" class="entry" />
+                <ui:Label name="over-best" class="best" />
+                <ui:VisualElement class="actions over-actions">
+                    <ui:Button name="btn-again" text="Try again" class="primary" />
+                    <ui:Button name="btn-menu" text="Main menu" class="quiet" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="touch" picking-mode="Ignore" class="fill">
+            <ui:Button name="t-pause" text="II" class="touch-button" />
+            <ui:VisualElement class="touch-row" picking-mode="Ignore">
+                <ui:Button name="t-horn" text="Horn" class="touch-button" />
+                <ui:Button name="t-flare" text="Flare" class="touch-button" />
+                <ui:Button name="t-focus" text="Focus" class="touch-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

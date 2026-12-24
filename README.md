@@ -44,6 +44,10 @@ It needs a browser with WebGL 2 (current Chrome, Edge, Firefox or Safari).
 - `src/audio.js`: the procedural WebAudio soundtrack and sound effects.
 - `src/main.js`: boot, render loop, settings and adaptive resolution.
 
+## Unity version
+
+[`unity/`](unity/README.md) holds a port of the game to C# and Unity 6, built for Mac and the web. Its tests check the C# rules against recordings of the JavaScript ones.
+
 ## License
 
 [MIT](LICENSE)

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce46e22b3b18b41e891587b086c0c819, type: 3}
+  m_Name: Look
+  m_EditorClassIdentifier: Saltlight.Game::Saltlight.Look
+  painted: {fileID: 2100000, guid: 2c0ede0fca9094121a3529f242a8758e, type: 2}
+  fading: {fileID: 2100000, guid: de7d8f08a54c7410ca651b7d659654a6, type: 2}
+  ocean: {fileID: 2100000, guid: 3167e8fafcaca46d681cc00e12d81631, type: 2}
+  sky: {fileID: 2100000, guid: 7e6b02195d2e748f88ef6918743ef34d, type: 2}
+  rain: {fileID: 2100000, guid: 502b03469980147be8f2248d22678b0b, type: 2}
+  cone: {fileID: 2100000, guid: c2d61bb64441d49439584fc1bedf3907, type: 2}
+  bolt: {fileID: 2100000, guid: a63533839248744c7877aa2131330919, type: 2}
+  shade: {fileID: 2100000, guid: 20f6aa67507fc4b47a3ca9826689d042, type: 2}
+  sparks: {fileID: 2100000, guid: 00902d3adb4a041b1a1d53de1bfb63fb, type: 2}
+  smoke: {fileID: 2100000, guid: 66721efa56dba465fbb26003555f3944, type: 2}
+  eyes: {fileID: 2100000, guid: f9c4e173ff4b44e08a61f37ad2f9b2f9, type: 2}
+  glow: {fileID: 2100000, guid: c576e426bbb4b40dd851f11c54c595f9, type: 2}
+  glare: {fileID: 2100000, guid: b54ed9b2d724d4000babd157d0d579fc, type: 2}

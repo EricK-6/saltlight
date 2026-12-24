@@ -1,0 +1,29 @@
+{
+  "name": "Saltlight",
+  "maps": [
+    {
+      "name": "Watch",
+      "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0001",
+      "actions": [
+        { "name": "Aim", "type": "Value", "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0011", "expectedControlType": "Vector2" },
+        { "name": "Focus", "type": "Button", "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0012", "expectedControlType": "Button" },
+        { "name": "Flare", "type": "Button", "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0013", "expectedControlType": "Button" },
+        { "name": "Horn", "type": "Button", "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0014", "expectedControlType": "Button" },
+        { "name": "Pause", "type": "Button", "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0015", "expectedControlType": "Button" },
+        { "name": "Mute", "type": "Button", "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0016", "expectedControlType": "Button" }
+      ],
+      "bindings": [
+        { "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0021", "path": "<Mouse>/position", "action": "Aim" },
+        { "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0022", "path": "<Mouse>/leftButton", "action": "Focus" },
+        { "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0023", "path": "<Keyboard>/space", "action": "Flare" },
+        { "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0024", "path": "<Mouse>/rightButton", "action": "Flare" },
+        { "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0025", "path": "<Keyboard>/f", "action": "Horn" },
+        { "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0026", "path": "<Mouse>/middleButton", "action": "Horn" },
+        { "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0027", "path": "<Keyboard>/escape", "action": "Pause" },
+        { "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0028", "path": "<Keyboard>/p", "action": "Pause" },
+        { "id": "5a1b0c7e-0d0e-4c1b-9a55-1f6a0f7f0029", "path": "<Keyboard>/m", "action": "Mute" }
+      ]
+    }
+  ],
+  "controlSchemes": []
+}

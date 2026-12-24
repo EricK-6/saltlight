@@ -1,0 +1,6 @@
+{
+  "name": "Saltlight.Logic",
+  "rootNamespace": "Saltlight.Logic",
+  "noEngineReferences": true,
+  "autoReferenced": true
+}

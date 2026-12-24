@@ -1,0 +1,9 @@
+{
+  "name": "Saltlight.Tests.PlayMode",
+  "rootNamespace": "Saltlight.Tests",
+  "references": ["Saltlight.Logic", "Saltlight.Game", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

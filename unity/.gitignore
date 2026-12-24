@@ -1,0 +1,12 @@
+[Ll]ibrary/
+[Tt]emp/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Oo]bj/
+[Bb]uilds/
+*.csproj
+*.sln
+*.slnx
+.vscode/
+/Stills/
+/Data/
