@@ -1,5 +1,7 @@
 # Saltlight in Unity
 
+**Play it: https://erick-6.github.io/saltlight/unity/**
+
 The browser game in this repository, ported to C# and Unity 6 with the Universal Render Pipeline. Same rules, same look, same sounds, built for both Mac and the web from one project.
 
 ## Open it
@@ -18,6 +20,18 @@ $UNITY -batchmode -projectPath unity -runTests -testPlatform EditMode           
 ```
 
 Serve the web build over HTTP to play it: `npx vite preview --outDir unity/Builds/Web`, for example. It does not run from `file://`.
+
+## Publish it
+
+The site serves the web build from the `unity-web` branch, because building it on GitHub would need a Unity licence. After making a new web build, from the repository root:
+
+```sh
+git worktree add ../saltlight-web unity-web
+rsync -a --delete --exclude .git unity/Builds/Web/ ../saltlight-web/
+git -C ../saltlight-web add -A && git -C ../saltlight-web commit -m "chore: update the Unity web build"
+git -C ../saltlight-web push origin unity-web
+gh workflow run deploy.yml
+```
 
 ## What it uses
 

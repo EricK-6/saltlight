@@ -26,6 +26,11 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # the Unity build is made by hand and kept on its own branch: building it here would need a Unity licence
+      - uses: actions/checkout@v7
+        with:
+          ref: unity-web
+          path: dist/unity
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

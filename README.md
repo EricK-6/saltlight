@@ -2,7 +2,10 @@
 
 A 3D browser game. You keep a lighthouse on a storm-wrecked rock. Steer the beam to guide ships home past the reefs, burn back the Gloam that rises from the sea, and keep the flame alive until dawn. Each dawn you spend the salt that saved ships pay on the tower. Every fifth night something larger comes.
 
-**Play it in your browser: https://erick-6.github.io/saltlight/**
+**Play it in your browser:**
+
+- Original, in JavaScript and Three.js: https://erick-6.github.io/saltlight/
+- Unity port, in C#: https://erick-6.github.io/saltlight/unity/
 
 ![Saltlight: a lighthouse in a night storm, its beam sweeping the sea](public/og.jpg)
 
