@@ -1,3 +1,14 @@
-node_modules
+[Ll]ibrary/
+[Tt]emp/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Oo]bj/
+[Bb]uilds/
+*.csproj
+*.sln
+*.slnx
+.vscode/
+/Stills/
+# Burst leaves this behind after web builds
+/Data/
 .DS_Store
-dist
