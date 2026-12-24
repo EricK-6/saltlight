@@ -54,7 +54,7 @@
         <ui:VisualElement name="title-screen" class="screen">
             <s:Fade class="fill title-shade" start="0.94" middle="0.47" middle-at="0.42" end-at="0.62" />
             <ui:VisualElement class="title-block">
-                <ui:Label text="Saltlight" class="title" />
+                <ui:Label name="title" text="Saltlight" class="title" />
                 <ui:Label text="A storm, a lighthouse, and ships that can't see the rocks. Keep the lamp burning until dawn." class="premise" />
                 <ui:VisualElement class="actions">
                     <ui:Button name="btn-start" text="Light the lamp" class="primary" />
@@ -80,14 +80,14 @@
         </ui:VisualElement>
 
         <ui:VisualElement name="settings-screen" class="screen screen-panel">
-            <ui:VisualElement class="panel">
+            <ui:ScrollView class="panel" horizontal-scroller-visibility="Hidden">
                 <ui:Label text="Settings" class="h2" />
                 <ui:Slider name="set-volume" label="Volume" low-value="0" high-value="1" />
                 <ui:DropdownField name="set-quality" label="Graphics" />
                 <ui:Toggle name="set-shake" text="Screen shake" />
                 <ui:Toggle name="set-flash" text="Softer lightning flashes" />
                 <ui:Button text="Done" class="primary back" />
-            </ui:VisualElement>
+            </ui:ScrollView>
         </ui:VisualElement>
 
         <ui:VisualElement name="pause-screen" class="screen screen-panel">
@@ -103,11 +103,11 @@
 
         <ui:VisualElement name="dawn-screen" class="screen screen-log">
             <ui:VisualElement class="log">
-                <ui:VisualElement class="log-page">
+                <ui:ScrollView class="log-page report-page" horizontal-scroller-visibility="Hidden">
                     <ui:Label name="dawn-heading" class="h2" />
                     <ui:Label name="dawn-entry" class="entry" />
                     <ui:VisualElement name="dawn-figures" />
-                </ui:VisualElement>
+                </ui:ScrollView>
                 <ui:VisualElement class="log-page ledger-page">
                     <ui:VisualElement class="row salt-row"><ui:Label text="Spend salt" class="lead" /><ui:VisualElement class="row"><ui:Label name="shop-salt" text="0" class="lead" /><ui:Label text="salt" class="lead italic dim" /></ui:VisualElement></ui:VisualElement>
                     <ui:ScrollView name="shop" horizontal-scroller-visibility="Hidden" />

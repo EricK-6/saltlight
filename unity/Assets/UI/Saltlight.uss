@@ -78,7 +78,7 @@ Button {
 .quiet:hover { color: var(--chart); border-color: var(--lamp); }
 .primary:focus, .buy:focus { border-width: 2px; border-color: #fff3d6; }
 .quiet:focus { border-color: var(--lamp); }
-.actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.actions { flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0; margin-right: -24px; } /* takes back the last button's gap */
 .actions > Button { margin-right: 24px; }
 
 /* ---- screens ---- */
@@ -95,7 +95,6 @@ Button {
 .title-shade { color: #04070b; }
 .title-block { max-width: 560px; padding-bottom: 36px; }
 .title {
-    font-size: 166px;
     -unity-font-definition: var(--serif-italic);
     letter-spacing: -3px;
     margin: 0 0 -18px -6px;
@@ -159,7 +158,8 @@ Button {
 .ledger-page { flex-grow: 1.15; border-left-width: 1px; border-color: var(--ink-line); }
 #dawn-figures { margin-top: 24px; border-top-width: 1px; border-color: var(--ink-line); }
 .figure { flex-direction: row; justify-content: space-between; padding: 7px 0; border-bottom-width: 1px; border-color: var(--ink-line); }
-.salt-row { justify-content: space-between; margin-bottom: 10px; }
+.salt-row { justify-content: space-between; margin-bottom: 10px; flex-shrink: 0; }
+#btn-next { flex-shrink: 0; }
 #shop-salt { color: var(--lamp); }
 #shop { flex-shrink: 1; margin-bottom: 20px; border-top-width: 1px; border-color: var(--ink-line); }
 .ledger-name { -unity-font-definition: var(--serif-strong); }
@@ -266,10 +266,10 @@ Button {
 #t-pause { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 22px; }
 
 /* ---- small screens ---- */
-.narrow .title { font-size: 84px; }
 .narrow .screen { padding: 24px 16px; }
 .narrow .log { flex-direction: column; }
 .narrow .log-page { flex-basis: auto; padding: 20px; }
+.narrow .report-page { flex-grow: 0; flex-shrink: 0; max-height: 45%; } /* the shop keeps the rest */
 .narrow .ledger-page { border-left-width: 0; border-top-width: 1px; }
 .narrow .control { flex-direction: column; }
 .narrow .control-text { flex-basis: auto; }

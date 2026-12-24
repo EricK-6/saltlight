@@ -21,6 +21,8 @@
   <body>
     <canvas id="unity-canvas" tabindex="-1" aria-label="Saltlight: the lighthouse and the storm sea"></canvas>
     <div id="loading" role="status"><span id="message">Trimming the wick</span><progress id="bar" max="1" value="0" aria-label="Loading"></progress></div>
+    <!-- Unity 6000.7 throws a SuspendError on every tap where JSPI exists. Only WebGPU needs JSPI, so hide it. -->
+    <script>if (WebAssembly.promising) WebAssembly.promising = undefined;</script>
     <script src="Build/{{{ LOADER_FILENAME }}}"></script>
     <script>
       const canvas = document.getElementById('unity-canvas');

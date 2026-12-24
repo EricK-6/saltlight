@@ -29,6 +29,7 @@ namespace Saltlight
         readonly Button touchHorn;
         readonly Dictionary<Screens, VisualElement> screens;
         readonly List<Ring> markerPool = new();
+        const float TitleScale = 1.15f; // Crimson Text runs smaller than Iowan Old Style
         float toastLeft, hurtLeft, clock;
         int shownShips;
         (int, int, bool, int, int, int, int) shown;
@@ -48,7 +49,12 @@ namespace Saltlight
             (hornRing, heatArc, aimRing) = (Q<Ring>("horn-ring"), Q<Ring>("heat-arc"), Q<Ring>("aim-ring"));
             (shop, figures, touchHorn) = (E("shop"), E("dawn-figures"), Q<Button>("t-horn"));
             screens = new() { [Screens.Title] = E("title-screen"), [Screens.HowTo] = E("howto-screen"), [Screens.Settings] = E("settings-screen"), [Screens.Pause] = E("pause-screen"), [Screens.Dawn] = E("dawn-screen"), [Screens.Over] = E("over-screen") };
-            root.RegisterCallback<GeometryChangedEvent>(e => root.EnableInClassList("narrow", e.newRect.width <= 760f));
+            var title = Q<Label>("title");
+            root.RegisterCallback<GeometryChangedEvent>(e =>
+            {
+                root.EnableInClassList("narrow", e.newRect.width <= 760f);
+                title.style.fontSize = TitleScale * Mathf.Clamp(32f + 0.08f * e.newRect.width, 64f, 144f); // the original's clamp(), which USS lacks
+            });
         }
 
         // ---- wiring ---------------------------------------------------------------
